@@ -11,6 +11,8 @@
   <title>Mi Garaje - Gestión de Vehículos</title>
   <link rel="manifest" href="/manifest.json" />
   <script src="capacitor.js"></script>
+  <script>try{var _t=localStorage.getItem("mi_garaje_theme");var _d=_t==="dark"||(_t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",_d?"dark":"light");}catch(e){}</script>
+  <script>try{if(localStorage.getItem("mi_garaje_lock_enabled")==="1"&&window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())document.documentElement.classList.add("locked");}catch(e){}</script>
   <link rel="icon" type="image/png" href="/icon-192.png" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <style>
@@ -117,7 +119,7 @@
     .plate { display: inline-flex; align-items: stretch; border: 3px solid #1e293b; border-radius: 9px; overflow: hidden; font-weight: 800; font-size: 1.55rem; background: #fff; box-shadow: 0 2px 6px rgba(15,23,42,.18); }
     .plate-eu { background: #1d4ed8; color: #fff; padding: 4px 9px; font-size: 0.95rem; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; }
     .plate-eu small { font-size: 0.6rem; color: #facc15; letter-spacing: 1px; }
-    .plate-num { padding: 4px 14px; letter-spacing: 2px; display: flex; align-items: center; }
+    .plate-num { padding: 4px 14px; letter-spacing: 2px; display: flex; color: #0f172a; align-items: center; }
     .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .badge { padding: 4px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
     .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
@@ -146,6 +148,22 @@
       border: none; border-radius: 999px; padding: 14px 20px; font-weight: 700; font-size: 0.95rem;
       box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4); cursor: pointer; z-index: 30;
     }
+    #lockScreen { display:none; position:fixed; inset:0; z-index:300; background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; padding:24px; }
+    html.locked #lockScreen { display:flex; }
+    html.locked body { overflow:hidden; }
+    #lockLogo .brand-logo { width:84px; height:106px; }
+    #lockScreen h1 { font-size:1.6rem; }
+    #lockScreen p { opacity:.85; font-size:.95rem; max-width:300px; }
+    #lockScreen button { margin-top:10px; padding:16px 28px; font-size:1.1rem; min-height:56px; border-radius:16px; border:none; background:#fff; color:#1d4ed8; font-weight:800; cursor:pointer; }
+    .v-photo { width:100%; height:150px; object-fit:cover; border-radius:12px; margin-bottom:10px; display:block; background:#e2e8f0; }
+    .legend { display:flex; flex-wrap:wrap; gap:10px; font-size:.76rem; font-weight:700; margin:6px 0 10px; }
+    .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+    .st-chart { width:100%; height:auto; display:block; }
+    .st-chart .ax { fill:var(--muted); font-size:8px; }
+    .st-chart .gl { stroke:var(--border); stroke-width:1; }
+    .vb-row { display:grid; grid-template-columns:minmax(80px,38%) 1fr auto; gap:8px; align-items:center; font-size:.8rem; margin-bottom:6px; }
+    .vb-track { background:var(--border); border-radius:999px; height:10px; overflow:hidden; }
+    .vb-fill { background:var(--primary); height:100%; border-radius:999px; }
     .reminder-banner { display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:12px; padding:10px 12px; margin-bottom:12px; font-size:.88rem; font-weight:700; }
     .sect-box { margin-top:14px; border-top:1px solid var(--border); padding-top:12px; }
     .sect-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; }
@@ -182,6 +200,35 @@
       display: none; background: #0f172a; color: #fff; padding: 12px 16px;
       justify-content: space-between; align-items: center; gap: 10px; font-size: 0.85rem;
     }
+    /* ===== MODO OSCURO ===== */
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1220; --surface: #111c2e; --text: #e5edf7; --muted: #9aa8bd; --border: #243247;
+      --ok-bg: #12351f; --ok-text: #86efac; --warn-bg: #3b2a0b; --warn-text: #fcd34d;
+      --danger-bg: #3b1414; --danger-text: #fca5a5;
+    }
+    html[data-theme="dark"] input, html[data-theme="dark"] select, html[data-theme="dark"] textarea { background: #0b1626; color: var(--text); border-color: #2b3b55; }
+    html[data-theme="dark"] input::placeholder, html[data-theme="dark"] textarea::placeholder { color: #64748b; }
+    html[data-theme="dark"] label { color: #cbd5e1; }
+    html[data-theme="dark"] .btn-outline { background: var(--surface); }
+    html[data-theme="dark"] .btn-outline:hover { background: #172640; }
+    html[data-theme="dark"] .dropdown-menu { background: #111c2e; }
+    html[data-theme="dark"] .dropdown-item:hover { background: #1a2a44; color: #93c5fd; }
+    html[data-theme="dark"] .badge-neutral, html[data-theme="dark"] .tag { background: #1e293b; color: #cbd5e1; }
+    html[data-theme="dark"] .type-pill.coche { background: #172a52; color: #93c5fd; }
+    html[data-theme="dark"] .type-pill.moto { background: #3a2410; color: #fdba74; }
+    html[data-theme="dark"] .vin-box, html[data-theme="dark"] .sched-item, html[data-theme="dark"] .maint-item,
+    html[data-theme="dark"] .fuel-row, html[data-theme="dark"] .doc-row, html[data-theme="dark"] .settings-section { background: #0e1a2d; }
+    html[data-theme="dark"] .sched-item.due, html[data-theme="dark"] .alert-item.danger { background: #3b1414; }
+    html[data-theme="dark"] .sched-item.soon, html[data-theme="dark"] .alert-item.warn { background: #3b2a0b; }
+    html[data-theme="dark"] .chip, html[data-theme="dark"] .sched-notif-box { background: #142a52; color: #93c5fd; border-color: #1e3a8a; }
+    html[data-theme="dark"] .doc-thumb { background: #1e293b; }
+    html[data-theme="dark"] .modal { background: #111c2e; }
+    html[data-theme="dark"] .reminder-banner { background: #3b2a0b; border-color: #78561a; color: #fcd34d; }
+    html[data-theme="dark"] #reprogramBox { background: #142a52 !important; border-color: #1e3a8a !important; }
+    html[data-theme="dark"] #reprogramBox label, html[data-theme="dark"] #reprogramBox span { color: #93c5fd !important; }
+    html[data-theme="dark"] .fab { box-shadow: 0 6px 18px rgba(0,0,0,.5); }
+    html[data-theme="dark"] .vehicle-card, html[data-theme="dark"] .stat-card { box-shadow: none; }
   </style>
 </head>
 <body>
@@ -233,6 +280,10 @@
             </button>
             <div class="dropdown-divider"></div>
             <button type="button" class="dropdown-item" onclick="triggerImportBackup()">📂 Importar backup (JSON)</button>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item" onclick="toggleLock()"><span id="lockMenuText">🔒 Bloqueo con huella</span></button>
+            <button type="button" class="dropdown-item" onclick="cycleTheme()"><span id="themeMenuText">🌓 Tema</span></button>
+            <button type="button" class="dropdown-item" onclick="openStatsModal()">📊 Estadísticas y exportar</button>
           </div>
           <input type="file" id="importFileInput" accept=".json" style="display:none" onchange="importBackup(event)" />
         </div>
@@ -398,6 +449,11 @@
       <form id="scheduleForm" onsubmit="saveSchedule(event)">
         <input type="hidden" id="sVehicleId" />
         <input type="hidden" id="sId" />
+        <div id="sTemplateRow" style="margin-bottom:10px;">
+          <label>Plantilla (valores orientativos)</label>
+          <select id="sTemplate" onchange="applyTemplate()"></select>
+          <div class="helper-text">Elige una tarea habitual y ajusta los valores según el manual de tu vehículo.</div>
+        </div>
         <div class="form-grid">
           <div>
             <label>Tarea / Mantenimiento *</label>
@@ -465,6 +521,8 @@
           <div><label>Modelo *</label><input id="vModel" required placeholder="León / MT-07" /></div>
           <div><label>Kilómetros</label><input id="vKm" type="number" placeholder="50000" /></div>
           <div><label>Bastidor (VIN)</label><input id="vVin" placeholder="17 caracteres" style="text-transform:uppercase" /></div>
+          <div><label>Foto del vehículo (opcional)</label><input id="vPhoto" type="file" accept="image/*" /></div>
+          <div id="vPhotoRemoveRow" style="display:none;"><label style="display:flex;gap:8px;align-items:center;margin:0;"><input type="checkbox" id="vPhotoRemove" style="width:auto;" /> Quitar la foto actual</label></div>
           <div><label>Aseguradora</label><input id="vInsCompany" placeholder="Mapfre, Mutua…" autocomplete="off" /></div>
           <div><label>Teléfono de asistencia / siniestros</label><input id="vInsPhone" type="tel" placeholder="900 123 456" autocomplete="off" /></div>
           <div><label>Nº de póliza del seguro</label><input id="vInsPolicy" placeholder="Ej. 12345678-A" autocomplete="off" /></div>
@@ -489,7 +547,7 @@
         <div class="form-grid two">
           <div><label>Fecha *</label><input id="mDate" type="date" required /></div>
           <div><label>Kilómetros *</label><input id="mKm" type="number" required /></div>
-          <div><label>Concepto *</label><input id="mTitle" required placeholder="Aceite y filtro" /></div>
+          <div><label>Concepto *</label><input id="mTitle" list="titleSuggestions" required placeholder="Aceite y filtro" /></div>
           <div><label>Importe (€)</label><input id="mCost" type="number" step="0.01" value="0" /></div>
         </div>
         <div id="reprogramBox" style="display:none;margin-top:10px;padding:10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;">
@@ -505,6 +563,60 @@
         </div>
       </form>
     </div>
+  </div>
+
+  <!-- Modal Estadísticas -->
+  <div class="modal-backdrop" id="statsModal" onclick="if(event.target===this) closeModal('statsModal')">
+    <div class="modal" style="max-width:640px;">
+      <h2>📊 Estadísticas de gasto</h2>
+      <div class="form-grid two">
+        <div><label>Vehículo</label><select id="stVehicle" onchange="renderStats()"></select></div>
+        <div><label>Periodo</label>
+          <select id="stPeriod" onchange="renderStats()">
+            <option value="12m">Últimos 12 meses</option>
+            <option value="year">Este año</option>
+            <option value="prev">Año anterior</option>
+          </select></div>
+      </div>
+      <div id="statsBody" style="margin-top:12px;"></div>
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" onclick="exportCsv()">📑 Exportar a Excel (CSV)</button>
+        <button type="button" class="btn btn-primary" onclick="closeModal('statsModal')">Cerrar</button>
+      </div>
+      <div class="helper-text" style="margin-top:6px;">El CSV incluye todos los registros del vehículo elegido (no solo el periodo) y se abre directamente en Excel.</div>
+    </div>
+  </div>
+
+  <!-- Modal Renovación -->
+  <div class="modal-backdrop" id="renewModal" onclick="if(event.target===this) closeModal('renewModal')">
+    <div class="modal">
+      <h2>🔁 Registrar renovación</h2>
+      <form onsubmit="saveRenewal(event)">
+        <input type="hidden" id="rVehicleId" />
+        <div class="form-grid two">
+          <div><label>Tipo *</label><select id="rType" onchange="onRenewTypeChange()"><option value="seguro">🛡️ Seguro</option><option value="itv">🔧 ITV</option></select></div>
+          <div><label>Fecha de pago *</label><input id="rDate" type="date" required /></div>
+          <div><label>Importe (€)</label><input id="rCost" type="number" inputmode="decimal" step="0.01" min="0" /></div>
+          <div><label>Nuevo vencimiento</label><input id="rUntil" type="date" /></div>
+        </div>
+        <div style="margin-top:10px;"><label>Notas</label><input id="rNotes" placeholder="Ej. Todo riesgo, pago anual" /></div>
+        <div class="helper-text" style="margin-top:6px;">Si indicas el nuevo vencimiento, se actualiza la fecha de seguro o ITV de la ficha.</div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('renewModal')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <datalist id="titleSuggestions"></datalist>
+
+  <!-- Pantalla de bloqueo -->
+  <div id="lockScreen" role="dialog" aria-label="Aplicación bloqueada">
+    <div id="lockLogo"></div>
+    <h1>Mi Garaje</h1>
+    <p id="lockMsg">Aplicación bloqueada</p>
+    <button type="button" onclick="requestUnlock()">🔓 Desbloquear</button>
   </div>
 
   <!-- Modal Actualizar km -->
@@ -667,7 +779,7 @@
 
     function toggleBackupMenu(e) { e.stopPropagation(); document.getElementById('backupDropdown').classList.toggle('open'); }
     function closeBackupMenu() { document.getElementById('backupDropdown').classList.remove('open'); }
-    function triggerImportBackup() { closeBackupMenu(); document.getElementById('importFileInput').click(); }
+    function triggerImportBackup() { lockGrace(); closeBackupMenu(); document.getElementById('importFileInput').click(); }
     document.addEventListener('click', (e) => { const w = document.getElementById('backupMenuWrapper'); if (w && !w.contains(e.target)) closeBackupMenu(); });
 
     function evaluateSchedule(v, s, refDate) {
@@ -1139,6 +1251,7 @@
       document.getElementById('sCurrentKmHint').textContent = `Km actuales: ${Number(v.km || 0).toLocaleString()} km (aviso ${settings.maintKm} km antes)`;
       document.getElementById('sTimeThresholdHint').textContent = `Aviso previo desde ${settings.maintDays} días antes`;
       updateScheduleFieldsVisibility();
+      setupTemplates(v, !!s);
       document.getElementById('scheduleModal').classList.add('open');
     }
 
@@ -1517,6 +1630,7 @@
           document.getElementById('docViewModal').classList.add('open');
         } else if (NATIVE) {
           const { uri } = await Capacitor.Plugins.Filesystem.getUri({ path: d.path, directory: 'DATA' });
+          lockGrace();
           await Capacitor.Plugins.Share.share({ title: d.name, url: uri, dialogTitle: 'Abrir documento con…' });
         } else {
           window.open(await DocStore.url(d), '_blank');
@@ -1534,6 +1648,459 @@
       persistVehicles(); render();
     }
 
+    // ====== PLANTILLAS DE MANTENIMIENTO (valores orientativos) ======
+    const MAINT_TEMPLATES = {
+      coche: [
+        { title: 'Cambio de aceite y filtro', km: 15000, months: 12 },
+        { title: 'Filtro de aire', km: 30000, months: 24 },
+        { title: 'Filtro de habitáculo', km: 20000, months: 12 },
+        { title: 'Pastillas de freno (revisión)', km: 30000, months: 24 },
+        { title: 'Líquido de frenos', km: 0, months: 24 },
+        { title: 'Líquido refrigerante', km: 0, months: 48 },
+        { title: 'Rotación y revisión de neumáticos', km: 10000, months: 12 },
+        { title: 'Correa de distribución (según manual)', km: 120000, months: 60 },
+        { title: 'Bujías', km: 40000, months: 48 },
+        { title: 'Batería (revisión)', km: 0, months: 48 }
+      ],
+      moto: [
+        { title: 'Cambio de aceite y filtro', km: 6000, months: 12 },
+        { title: 'Engrase de cadena', km: 1000, months: 0 },
+        { title: 'Kit de transmisión (cadena y piñones)', km: 20000, months: 0 },
+        { title: 'Pastillas de freno (revisión)', km: 15000, months: 24 },
+        { title: 'Líquido de frenos', km: 0, months: 24 },
+        { title: 'Filtro de aire', km: 12000, months: 24 },
+        { title: 'Bujías', km: 12000, months: 24 },
+        { title: 'Líquido refrigerante', km: 0, months: 24 },
+        { title: 'Reglaje de válvulas (según manual)', km: 24000, months: 0 },
+        { title: 'Batería (revisión)', km: 0, months: 48 }
+      ]
+    };
+    function templatesFor(v) { return MAINT_TEMPLATES[v && v.type === 'moto' ? 'moto' : 'coche']; }
+    function fillTitleSuggestions() {
+      const all = [...new Set([...MAINT_TEMPLATES.coche, ...MAINT_TEMPLATES.moto].map(t => t.title))];
+      document.getElementById('titleSuggestions').innerHTML = all.map(t => `<option value="${escapeHtml(t)}"></option>`).join('');
+    }
+    function setupTemplates(v, editing) {
+      const row = document.getElementById('sTemplateRow');
+      row.style.display = editing ? 'none' : 'block';
+      document.getElementById('sTemplate').innerHTML = '<option value="">— Elegir plantilla (opcional) —</option>' +
+        templatesFor(v).map((t, i) => `<option value="${i}">${escapeHtml(t.title)} · ${[t.km ? t.km.toLocaleString() + ' km' : '', t.months ? t.months + ' meses' : ''].filter(Boolean).join(' / ')}</option>`).join('');
+    }
+    function applyTemplate() {
+      const idx = document.getElementById('sTemplate').value;
+      if (idx === '') return;
+      const v = vehicles.find(x => x.id === document.getElementById('sVehicleId').value);
+      const t = templatesFor(v)[Number(idx)];
+      if (!v || !t) return;
+      document.getElementById('sTitle').value = t.title;
+      document.getElementById('sTriggerType').value = t.km && t.months ? 'both' : (t.km ? 'km' : 'time');
+      document.getElementById('sIntervalKm').value = t.km || '';
+      document.getElementById('sIntervalMonths').value = t.months || '';
+      document.getElementById('sTargetKm').value = t.km ? Number(v.km || 0) + t.km : '';
+      document.getElementById('sTargetDate').value = t.months ? addMonths('', t.months) : '';
+      updateScheduleFieldsVisibility();
+    }
+
+    // ====== RENOVACIONES DE SEGURO E ITV ======
+    function fmtDate(d) { return d ? String(d).split('-').reverse().join('/') : '—'; }
+    function renewHtml(v) {
+      const list = (v.renewals || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const sum = t => list.filter(r => r.type === t).reduce((s, r) => s + Number(r.cost || 0), 0);
+      const chips = [];
+      if (sum('seguro') > 0) chips.push(`<span class="chip">Seguros pagados: ${sum('seguro').toFixed(0)} €</span>`);
+      if (sum('itv') > 0) chips.push(`<span class="chip">ITV pagadas: ${sum('itv').toFixed(0)} €</span>`);
+      const row = r => `<div class="fuel-row">
+          <div><strong>${r.type === 'itv' ? '🔧 ITV' : '🛡️ Seguro'}</strong> · ${escapeHtml(fmtDate(r.date))}${r.cost ? ` · ${Number(r.cost).toFixed(2)} €` : ''}
+            <div class="sched-meta">${r.validUntil ? 'Válido hasta ' + escapeHtml(fmtDate(r.validUntil)) : 'Sin nuevo vencimiento'}${r.notes ? ' · ' + escapeHtml(r.notes) : ''}</div></div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteRenewal('${v.id}','${r.id}')">🗑</button>
+        </div>`;
+      return `<div class="sect-box">
+        <div class="sect-head"><strong style="font-size:0.88rem;">🔁 Renovaciones seguro / ITV (${list.length})</strong>
+          <button type="button" class="btn btn-outline btn-sm" style="border-color:var(--primary);color:var(--primary);" onclick="openRenewModal('${v.id}')">+ Renovación</button></div>
+        ${chips.length ? `<div class="chips">${chips.join('')}</div>` : ''}
+        ${list.slice(0, 4).map(row).join('') || '<div style="font-size:0.82rem;color:var(--muted);">Sin renovaciones registradas.</div>'}
+        ${list.length > 4 ? `<details><summary style="cursor:pointer;font-size:0.82rem;font-weight:700;margin-bottom:6px;">Ver anteriores (${list.length - 4})</summary>${list.slice(4).map(row).join('')}</details>` : ''}
+      </div>`;
+    }
+    function openRenewModal(vId) {
+      document.getElementById('rVehicleId').value = vId;
+      document.getElementById('rType').value = 'seguro';
+      document.getElementById('rDate').value = todayStr();
+      document.getElementById('rCost').value = '';
+      document.getElementById('rNotes').value = '';
+      onRenewTypeChange();
+      document.getElementById('renewModal').classList.add('open');
+    }
+    function onRenewTypeChange() {
+      const v = vehicles.find(x => x.id === document.getElementById('rVehicleId').value);
+      const type = document.getElementById('rType').value;
+      const date = document.getElementById('rDate').value || todayStr();
+      // Seguro: sugerimos 1 año desde el vencimiento anterior (o desde hoy); ITV: lo indica el usuario (depende del vehículo)
+      if (type === 'seguro') {
+        const base = v && v.insDate && v.insDate >= date ? v.insDate : date;
+        document.getElementById('rUntil').value = addMonths(base, 12);
+      } else document.getElementById('rUntil').value = '';
+    }
+    function saveRenewal(e) {
+      e.preventDefault();
+      const vId = document.getElementById('rVehicleId').value;
+      const r = {
+        id: 'r_' + Date.now(),
+        type: document.getElementById('rType').value,
+        date: document.getElementById('rDate').value,
+        cost: Number(document.getElementById('rCost').value || 0),
+        validUntil: document.getElementById('rUntil').value,
+        notes: document.getElementById('rNotes').value.trim()
+      };
+      vehicles = vehicles.map(v => {
+        if (v.id !== vId) return v;
+        const nv = { ...v, renewals: [r, ...(v.renewals || [])] };
+        if (r.validUntil) { if (r.type === 'itv') nv.itvDate = r.validUntil; else nv.insDate = r.validUntil; }
+        return nv;
+      });
+      persistVehicles(); closeModal('renewModal'); render();
+    }
+    function deleteRenewal(vId, rId) {
+      if (!confirm('¿Eliminar esta renovación? (No cambia las fechas de vencimiento)')) return;
+      vehicles = vehicles.map(v => v.id !== vId ? v : { ...v, renewals: (v.renewals || []).filter(r => r.id !== rId) });
+      persistVehicles(); render();
+    }
+
+    // ====== FOTO DEL VEHÍCULO ======
+    function hydratePhotos() {
+      document.querySelectorAll('img.v-photo[data-vphoto]').forEach(img => {
+        const v = vehicles.find(x => x.id === img.dataset.vphoto);
+        if (!v || !v.photo) return;
+        img.onerror = async () => { img.onerror = null; try { img.src = await DocStore.dataUrl(v.photo); } catch { img.remove(); } };
+        DocStore.url(v.photo).then(u => { img.src = u; }).catch(() => img.remove());
+      });
+    }
+
+    // ====== ESTADÍSTICAS Y CSV ======
+    const EXP_CATS = {
+      mant: { label: 'Mantenimiento', color: '#2563eb' },
+      comb: { label: 'Combustible', color: '#f59e0b' },
+      seguro: { label: 'Seguro', color: '#10b981' },
+      itv: { label: 'ITV', color: '#8b5cf6' }
+    };
+    const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function fmtEur(n, d = 0) { return Number(n).toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }) + ' €'; }
+    function expenseEvents(v) {
+      const ev = [];
+      (v.maintenances || []).forEach(m => ev.push({ date: m.date, cat: 'mant', amount: Number(m.cost || 0) }));
+      (v.fuelLogs || []).forEach(f => ev.push({ date: f.date, cat: 'comb', amount: Number(f.cost || 0) }));
+      (v.renewals || []).forEach(r => ev.push({ date: r.date, cat: r.type === 'itv' ? 'itv' : 'seguro', amount: Number(r.cost || 0) }));
+      return ev.filter(e => e.date && e.amount > 0);
+    }
+    function statsMonths(period) {
+      const now = new Date(), out = [];
+      if (period === '12m') for (let i = 11; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); out.push({ y: d.getFullYear(), m: d.getMonth() }); }
+      else { const y = period === 'prev' ? now.getFullYear() - 1 : now.getFullYear(); for (let m = 0; m < 12; m++) out.push({ y, m }); }
+      return out;
+    }
+    function niceMax(v) { const p = Math.pow(10, Math.floor(Math.log10(v))); const f = v / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; }
+    function openStatsModal() {
+      closeBackupMenu();
+      document.getElementById('stVehicle').innerHTML = '<option value="all">Todos los vehículos</option>' +
+        vehicles.map(v => `<option value="${escapeHtml(v.id)}">${escapeHtml(v.brand)} ${escapeHtml(v.model)} (${escapeHtml(v.plate)})</option>`).join('');
+      document.getElementById('statsModal').classList.add('open');
+      renderStats();
+    }
+    function renderStats() {
+      const vid = document.getElementById('stVehicle').value, period = document.getElementById('stPeriod').value;
+      const vehs = vid === 'all' ? vehicles : vehicles.filter(v => v.id === vid);
+      const months = statsMonths(period);
+      const idx = new Map(months.map((mo, i) => [`${mo.y}-${pad2(mo.m + 1)}`, i]));
+      const data = months.map(() => ({ mant: 0, comb: 0, seguro: 0, itv: 0 }));
+      const totals = { mant: 0, comb: 0, seguro: 0, itv: 0 };
+      const byVeh = [];
+      vehs.forEach(v => {
+        let t = 0;
+        expenseEvents(v).forEach(e => {
+          const i = idx.get(e.date.slice(0, 7));
+          if (i == null) return;
+          data[i][e.cat] += e.amount; totals[e.cat] += e.amount; t += e.amount;
+        });
+        byVeh.push({ v, total: t });
+      });
+      const grand = Object.values(totals).reduce((a, b) => a + b, 0);
+      const mTotals = data.map(d => d.mant + d.comb + d.seguro + d.itv);
+      const maxV = niceMax(Math.max(...mTotals, 1));
+      const W = 360, H = 190, L = 44, R = 6, T = 10, B = 26, pw = W - L - R, ph = H - T - B, slot = pw / 12, bw = slot * 0.62;
+      let svg = `<svg class="st-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gasto mensual">`;
+      [0, 0.5, 1].forEach(k => {
+        const y = T + ph - k * ph;
+        svg += `<line class="gl" x1="${L}" x2="${W - R}" y1="${y}" y2="${y}"/><text class="ax" x="${L - 4}" y="${y + 3}" text-anchor="end">${fmtEur(maxV * k)}</text>`;
+      });
+      data.forEach((d, i) => {
+        const x = L + i * slot + (slot - bw) / 2;
+        let yb = T + ph;
+        Object.keys(EXP_CATS).forEach(c => {
+          if (!d[c]) return;
+          const hh = d[c] / maxV * ph;
+          yb -= hh;
+          svg += `<rect x="${x.toFixed(1)}" y="${yb.toFixed(1)}" width="${bw.toFixed(1)}" height="${hh.toFixed(1)}" fill="${EXP_CATS[c].color}" rx="1.5"><title>${MES[months[i].m]} ${months[i].y} · ${EXP_CATS[c].label}: ${fmtEur(d[c], 2)}</title></rect>`;
+        });
+        svg += `<text class="ax" x="${(L + i * slot + slot / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle">${MES[months[i].m]}</text>`;
+        if (months[i].m === 0 || i === 0) svg += `<text class="ax" x="${(L + i * slot + slot / 2).toFixed(1)}" y="${H - 3}" text-anchor="middle">${months[i].y}</text>`;
+      });
+      svg += '</svg>';
+      const legend = Object.keys(EXP_CATS).map(c => `<span><i style="background:${EXP_CATS[c].color}"></i>${EXP_CATS[c].label}: ${fmtEur(totals[c])}</span>`).join('');
+      const maxVeh = Math.max(...byVeh.map(x => x.total), 1);
+      const vehRows = vid === 'all' && vehicles.length > 1
+        ? '<div style="margin-top:14px;"><strong style="font-size:0.88rem;">Por vehículo</strong><div style="margin-top:8px;">' +
+          byVeh.sort((a, b) => b.total - a.total).map(x => `<div class="vb-row"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(x.v.brand)} ${escapeHtml(x.v.model)}</div><div class="vb-track"><div class="vb-fill" style="width:${(x.total / maxVeh * 100).toFixed(0)}%"></div></div><div style="font-weight:700;">${fmtEur(x.total)}</div></div>`).join('') + '</div></div>'
+        : '';
+      document.getElementById('statsBody').innerHTML = grand > 0
+        ? `<div class="chips"><span class="chip">Total: ${fmtEur(grand)}</span><span class="chip">Media mensual: ${fmtEur(grand / 12)}</span></div>${svg}<div class="legend">${legend}</div>${vehRows}`
+        : '<div style="text-align:center;color:var(--muted);padding:24px 0;">No hay gastos registrados en este periodo.</div>';
+    }
+    function csvCell(x) { const s = String(x ?? ''); return /[";\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+    function csvNum(n) { return String(Math.round(Number(n || 0) * 100) / 100).replace('.', ','); }
+    function buildCsv(vehs) {
+      const body = [];
+      vehs.forEach(v => {
+        const name = `${v.brand} ${v.model}`;
+        (v.maintenances || []).forEach(m => body.push([m.date, name, v.plate, 'Mantenimiento', m.title, m.km ?? '', '', csvNum(m.cost), m.notes || '']));
+        (v.fuelLogs || []).forEach(f => body.push([f.date, name, v.plate, 'Combustible', 'Repostaje' + (f.full ? '' : ' (parcial)'), f.km, csvNum(f.liters), csvNum(f.cost), '']));
+        (v.renewals || []).forEach(r => body.push([r.date, name, v.plate, r.type === 'itv' ? 'ITV' : 'Seguro', 'Renovación', '', '', csvNum(r.cost), r.notes || '']));
+      });
+      body.sort((a, b) => String(b[0]).localeCompare(String(a[0])));
+      const rows = [['Fecha', 'Vehículo', 'Matrícula', 'Tipo', 'Concepto', 'Km', 'Litros', 'Importe (€)', 'Notas'], ...body];
+      return '﻿' + rows.map(r => r.map(csvCell).join(';')).join('\r\n');
+    }
+    function exportCsv() {
+      const vid = document.getElementById('stVehicle').value;
+      const vehs = vid === 'all' ? vehicles : vehicles.filter(v => v.id === vid);
+      return exportContent({ fileName: `mi-garaje-gastos_${todayStr()}.csv`, mime: 'text/csv', text: buildCsv(vehs) });
+    }
+
+    // ====== FICHA DEL VEHÍCULO EN PDF ======
+    function loadScriptOnce(src, test) {
+      return new Promise((res, rej) => {
+        if (test()) return res();
+        const s = document.createElement('script');
+        s.src = src; s.onload = () => res(); s.onerror = () => rej(new Error('No se pudo cargar ' + src));
+        document.head.appendChild(s);
+      });
+    }
+    async function docBytes(doc) {
+      if (doc.store === 'fs') return b64ToBytes((await Capacitor.Plugins.Filesystem.readFile({ path: doc.path, directory: 'DATA' })).data);
+      const blob = await idbOp('readonly', st => st.get(doc.id));
+      return new Uint8Array(await blob.arrayBuffer());
+    }
+    async function photoForPdf(doc) {
+      let bytes = await docBytes(doc);
+      if (doc.mime === 'image/jpeg' || doc.mime === 'image/png') return { bytes, type: doc.mime === 'image/png' ? 'png' : 'jpg' };
+      const bmp = await createImageBitmap(new Blob([bytes], { type: doc.mime }));
+      const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+      return { bytes: new Uint8Array(await blob.arrayBuffer()), type: 'jpg' };
+    }
+    async function buildVehiclePdf(v) {
+      await loadScriptOnce('vendor/pdf-lib.min.js', () => !!window.PDFLib);
+      const { PDFDocument, StandardFonts, rgb } = PDFLib;
+      const doc = await PDFDocument.create();
+      const font = await doc.embedFont(StandardFonts.Helvetica), bold = await doc.embedFont(StandardFonts.HelveticaBold);
+      const W = 595.28, H = 841.89, M = 40, BLUE = rgb(0.145, 0.388, 0.922), INK = rgb(0.06, 0.09, 0.16), GREY = rgb(0.39, 0.45, 0.55);
+      const clean = s => String(s ?? '').replace(/[^ -~ -ÿ€–—‘’“”•…]/g, '?');
+      let page, y;
+      const newPage = () => { page = doc.addPage([W, H]); y = H - M; };
+      const ensure = hh => { if (y - hh < M + 24) newPage(); };
+      const fit = (txt, f, size, maxW) => { let s = clean(txt); if (f.widthOfTextAtSize(s, size) <= maxW) return s; while (s.length > 1 && f.widthOfTextAtSize(s + '…', size) > maxW) s = s.slice(0, -1); return s + '…'; };
+      const wrap = (txt, f, size, maxW) => {
+        const out = []; let cur = '';
+        clean(txt).split(/\s+/).forEach(w => { const t = cur ? cur + ' ' + w : w; if (f.widthOfTextAtSize(t, size) <= maxW) cur = t; else { if (cur) out.push(cur); cur = w; } });
+        if (cur) out.push(cur); return out.length ? out : [''];
+      };
+      const h2 = t => { ensure(34); y -= 10; page.drawText(clean(t), { x: M, y: y - 12, size: 12, font: bold, color: BLUE }); y -= 18; page.drawLine({ start: { x: M, y }, end: { x: W - M, y }, thickness: 0.8, color: rgb(0.82, 0.86, 0.92) }); y -= 8; };
+      const kv = (k, val, maxW = W - 2 * M - 120) => {
+        const lines = wrap(val || '—', font, 10, maxW); ensure(lines.length * 13 + 2);
+        page.drawText(clean(k), { x: M, y: y - 10, size: 9.5, font: bold, color: GREY });
+        lines.forEach((ln, i) => page.drawText(ln, { x: M + 120, y: y - 10 - i * 13, size: 10, font, color: INK }));
+        y -= lines.length * 13 + 2;
+      };
+      const table = (heads, rows, widths, rightCols = []) => {
+        const draw = (cells, f, color) => {
+          ensure(16); let x = M;
+          cells.forEach((c, i) => { const s = fit(c, f, 9, widths[i] - 6); const w = f.widthOfTextAtSize(s, 9); page.drawText(s, { x: rightCols.includes(i) ? x + widths[i] - 6 - w : x, y: y - 9, size: 9, font: f, color }); x += widths[i]; });
+          y -= 14;
+        };
+        draw(heads, bold, GREY);
+        rows.forEach(r => draw(r, font, INK));
+      };
+
+      newPage();
+      page.drawRectangle({ x: 0, y: H - 70, width: W, height: 70, color: BLUE });
+      page.drawText('Ficha del vehiculo', { x: M, y: H - 34, size: 20, font: bold, color: rgb(1, 1, 1) });
+      page.drawText(clean(`${v.brand} ${v.model}  ·  ${v.plate}`), { x: M, y: H - 55, size: 11, font, color: rgb(0.86, 0.91, 1) });
+      page.drawText('Mi Garaje', { x: W - M - bold.widthOfTextAtSize('Mi Garaje', 14), y: H - 34, size: 14, font: bold, color: rgb(1, 1, 1) });
+      y = H - 70 - 14;
+
+      let photoBottom = y;
+      if (v.photo) {
+        try {
+          const ph = await photoForPdf(v.photo);
+          const img = ph.type === 'png' ? await doc.embedPng(ph.bytes) : await doc.embedJpg(ph.bytes);
+          const sc = Math.min(180 / img.width, 125 / img.height);
+          const iw = img.width * sc, ih = img.height * sc;
+          page.drawImage(img, { x: W - M - iw, y: y - ih, width: iw, height: ih });
+          photoBottom = y - ih - 8;
+        } catch (err) { console.warn('pdf photo', err); }
+      }
+      const narrow = v.photo && photoBottom < y ? W - 2 * M - 120 - 190 : W - 2 * M - 120;
+      h2('Datos del vehículo');
+      kv('Tipo', v.type === 'moto' ? 'Moto' : 'Coche', narrow);
+      kv('Matrícula', v.plate, narrow);
+      kv('Marca / modelo', `${v.brand} ${v.model}`, narrow);
+      kv('Kilometraje', `${Number(v.km || 0).toLocaleString('es-ES')} km${v.kmUpdatedAt ? ' (act. ' + fmtDate(v.kmUpdatedAt) + ')' : ''}`, narrow);
+      kv('Bastidor (VIN)', v.vin, narrow);
+      if (y > photoBottom) y = photoBottom;
+
+      h2('Seguro e ITV');
+      kv('Aseguradora', v.insCompany); kv('Nº de póliza', v.insPolicy); kv('Teléfono asistencia', v.insPhone);
+      kv('Vencimiento seguro', fmtDate(v.insDate)); kv('Próxima ITV', fmtDate(v.itvDate));
+
+      const st = fuelStats(v);
+      const mantTotal = (v.maintenances || []).reduce((s, m) => s + Number(m.cost || 0), 0);
+      const renewTotal = (v.renewals || []).reduce((s, r) => s + Number(r.cost || 0), 0);
+      h2('Gasto y consumo');
+      kv('Mantenimiento', fmtEur(mantTotal, 2)); kv('Combustible', fmtEur(st.totalCost, 2)); kv('Seguro / ITV', fmtEur(renewTotal, 2));
+      kv('Gasto total', fmtEur(mantTotal + st.totalCost + renewTotal, 2));
+      kv('Consumo medio', st.avgL100 != null ? st.avgL100.toFixed(1) + ' l/100 km' : '— (faltan repostajes con depósito lleno)');
+      kv('Coste por km', st.costPerKm != null ? st.costPerKm.toFixed(3) + ' €/km' : '—');
+
+      const maints = (v.maintenances || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      h2(`Historial de mantenimiento (${maints.length})`);
+      if (maints.length) table(['Fecha', 'Concepto', 'Km', 'Importe'], maints.map(m => [fmtDate(m.date), m.title, m.km ? Number(m.km).toLocaleString('es-ES') : '', fmtEur(m.cost, 2)]), [70, 280, 80, 85], [2, 3]);
+      else kv('', 'Sin registros');
+
+      const ren = (v.renewals || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      if (ren.length) {
+        h2(`Renovaciones de seguro e ITV (${ren.length})`);
+        table(['Fecha', 'Tipo', 'Válido hasta', 'Importe'], ren.map(r => [fmtDate(r.date), r.type === 'itv' ? 'ITV' : 'Seguro', fmtDate(r.validUntil), fmtEur(r.cost, 2)]), [80, 110, 140, 85], [3]);
+      }
+      const scheds = v.schedules || [];
+      if (scheds.length) {
+        h2(`Alertas programadas (${scheds.length})`);
+        table(['Tarea', 'Próximo aviso', 'Se repite'], scheds.map(s => [s.title, [s.targetKm ? Number(s.targetKm).toLocaleString('es-ES') + ' km' : '', s.targetDate ? fmtDate(s.targetDate) : ''].filter(Boolean).join(' / ') || '—', [s.intervalKm ? 'cada ' + Number(s.intervalKm).toLocaleString('es-ES') + ' km' : '', s.intervalMonths ? 'cada ' + s.intervalMonths + ' meses' : ''].filter(Boolean).join(' / ') || '—']), [200, 170, 145]);
+      }
+      const fuels = (v.fuelLogs || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 12);
+      if (fuels.length) {
+        h2(`Últimos repostajes (${fuels.length})`);
+        table(['Fecha', 'Km', 'Litros', 'Importe', 'Tipo'], fuels.map(f => [fmtDate(f.date), Number(f.km).toLocaleString('es-ES'), Number(f.liters).toFixed(2), fmtEur(f.cost, 2), f.full ? 'lleno' : 'parcial']), [80, 100, 90, 100, 80], [1, 2, 3]);
+      }
+      const docs = v.docs || [];
+      if (docs.length) { h2(`Documentos adjuntos (${docs.length})`); docs.forEach(d => kv(d.category, d.name)); }
+
+      const pages = doc.getPages();
+      pages.forEach((pg, i) => pg.drawText(clean(`Mi Garaje · generado el ${fmtDate(todayStr())} · pág. ${i + 1}/${pages.length}`), { x: M, y: 22, size: 8, font, color: GREY }));
+      return doc.saveAsBase64();
+    }
+    async function exportVehiclePdf(vId) {
+      const v = vehicles.find(x => x.id === vId);
+      if (!v) return;
+      try {
+        const base64 = await buildVehiclePdf(v);
+        await exportContent({ fileName: `ficha_${String(v.plate).replace(/[^\w-]+/g, '')}_${todayStr()}.pdf`, mime: 'application/pdf', base64 });
+      } catch (err) {
+        console.warn('pdf', err);
+        alert('No se pudo generar el PDF: ' + (err && err.message || err));
+      }
+    }
+
+    // ====== TEMA (automático / claro / oscuro) ======
+    const THEME_KEY = 'mi_garaje_theme';
+    function themeMode() { const t = lsGet(THEME_KEY); return t === 'light' || t === 'dark' ? t : 'auto'; }
+    function applyTheme() {
+      const m = themeMode();
+      const dark = m === 'dark' || (m === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#0b1220' : '#2563eb');
+      const el = document.getElementById('themeMenuText');
+      if (el) el.textContent = `🌓 Tema: ${{ auto: 'automático', light: 'claro', dark: 'oscuro' }[m]}`;
+    }
+    function cycleTheme() {
+      lsSet(THEME_KEY, { auto: 'light', light: 'dark', dark: 'auto' }[themeMode()]);
+      applyTheme();
+    }
+    if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); } catch {} }
+
+    // ====== BLOQUEO CON HUELLA ======
+    const LOCK_KEY = 'mi_garaje_lock_enabled';   // no se incluye en las copias de seguridad
+    const BIO = NATIVE ? Capacitor.Plugins.BiometricLock : null;
+    let lockEnabled = !!BIO && lsGet(LOCK_KEY) === '1';
+    let authInProgress = false, lockHiddenAt = 0, lockGraceUntil = 0;
+    const LOCK_AFTER_MS = 30000;
+    function lockGrace(ms = 120000) { lockGraceUntil = Date.now() + ms; }   // al abrir selectores/compartir no bloquear
+    function showLock(msg) { document.documentElement.classList.add('locked'); document.getElementById('lockMsg').textContent = msg || 'Aplicación bloqueada'; }
+    function hideLock() { document.documentElement.classList.remove('locked'); }
+    async function bioAuth(title, subtitle) {
+      authInProgress = true;
+      try { await BIO.authenticate({ title, subtitle }); }
+      finally { authInProgress = false; }
+    }
+    async function requestUnlock() {
+      if (authInProgress || !BIO) return;
+      try {
+        await bioAuth('Mi Garaje', 'Verifica tu identidad para abrir la app');
+        hideLock();
+      } catch (err) {
+        const m = String(err && err.message || err);
+        showLock(m.toLowerCase().includes('cancel') ? 'Desbloqueo cancelado. Pulsa para reintentarlo.' : 'No se pudo verificar: ' + m);
+      }
+    }
+    function updateLockMenu() {
+      const el = document.getElementById('lockMenuText');
+      if (!el) return;
+      el.textContent = !NATIVE ? '🔒 Bloqueo con huella (solo app Android)' : `🔒 Bloqueo con huella: ${lockEnabled ? 'activado' : 'desactivado'}`;
+    }
+    async function toggleLock() {
+      closeBackupMenu();
+      if (!BIO) { alert('El bloqueo con huella solo está disponible en la app Android.'); return; }
+      try {
+        if (!lockEnabled) {
+          const a = await BIO.isAvailable();
+          if (!a.available) { alert('Este móvil no tiene huella, rostro ni bloqueo de pantalla configurado. Actívalo en los ajustes de Android y vuelve a intentarlo.'); return; }
+          await bioAuth('Activar bloqueo', 'Confirma para activar el bloqueo de Mi Garaje');
+          lockEnabled = true; lsSet(LOCK_KEY, '1');
+          alert('🔒 Bloqueo activado. La app te pedirá la huella (o el PIN del móvil) al abrirla y al volver tras 30 segundos fuera.');
+        } else {
+          await bioAuth('Desactivar bloqueo', 'Confirma que eres tú');
+          lockEnabled = false; lsSet(LOCK_KEY, '0');
+          alert('Bloqueo desactivado.');
+        }
+      } catch (err) {
+        if (!String(err && err.message || err).toLowerCase().includes('cancel')) alert('No se pudo verificar tu identidad.');
+      }
+      updateLockMenu();
+    }
+    function onLockVisibility() {
+      if (!lockEnabled || authInProgress) return;
+      if (document.hidden) {
+        lockHiddenAt = Date.now();
+        if (Date.now() >= lockGraceUntil) showLock();          // oculta el contenido en "apps recientes"
+      } else if (document.documentElement.classList.contains('locked')) {
+        if (lockHiddenAt && Date.now() - lockHiddenAt < LOCK_AFTER_MS) hideLock();   // vuelta rápida: sin pedir huella
+        else requestUnlock();
+      }
+    }
+    function initLock() {
+      const logo = document.querySelector('.brand-logo');
+      if (logo) document.getElementById('lockLogo').innerHTML = logo.outerHTML;
+      if (lsGet(LOCK_KEY) === '1' && !BIO) hideLock();   // sin plugin no se puede bloquear: no dejar la app inaccesible
+      updateLockMenu();
+      document.addEventListener('visibilitychange', onLockVisibility);
+      document.addEventListener('click', e => {
+        const t = e.target;
+        if (t && (t.type === 'file' || (t.closest && t.closest('a[href^="tel:"]')))) lockGrace();
+      }, true);
+      if (lockEnabled) setTimeout(requestUnlock, 400);
+    }
+
     function badgeDate(d, lbl, th) {
       if (!d) return `<span class="badge badge-neutral">${lbl}: Sin fecha</span>`;
       const today = new Date(); today.setHours(0,0,0,0);
@@ -1548,16 +2115,17 @@
       const alerts = getAlerts().length;
       const coches = vehicles.filter(v => v.type === 'coche').length;
       const motos = vehicles.filter(v => v.type === 'moto').length;
-      let spent = 0, revCount = 0, fuelSpent = 0;
+      let spent = 0, revCount = 0, fuelSpent = 0, renewSpent = 0;
       vehicles.forEach(v => {
         (v.maintenances || []).forEach(m => { revCount++; spent += Number(m.cost || 0); });
         (v.fuelLogs || []).forEach(f => { fuelSpent += Number(f.cost || 0); });
+        (v.renewals || []).forEach(r => { renewSpent += Number(r.cost || 0); });
       });
 
       document.getElementById('statsGrid').innerHTML = `
         <div class="stat-card"><div class="stat-label">Flota</div><div class="stat-value">${vehicles.length}</div><div class="stat-hint">🚗 ${coches} · 🏍️ ${motos}</div></div>
         <div class="stat-card"><div class="stat-label">Revisiones</div><div class="stat-value">${revCount}</div></div>
-        <div class="stat-card"><div class="stat-label">Gasto</div><div class="stat-value">${(spent + fuelSpent).toFixed(0)} €</div><div class="stat-hint" style="color:var(--muted);">🔧 ${spent.toFixed(0)} · ⛽ ${fuelSpent.toFixed(0)}</div></div>
+        <div class="stat-card clickable" onclick="openStatsModal()"><div class="stat-label">Gasto 📊</div><div class="stat-value">${(spent + fuelSpent + renewSpent).toFixed(0)} €</div><div class="stat-hint" style="color:var(--muted);">🔧 ${spent.toFixed(0)} · ⛽ ${fuelSpent.toFixed(0)} · 🛡️ ${renewSpent.toFixed(0)}</div></div>
         <div class="stat-card clickable" onclick="openAlertsModal()"><div class="stat-label">Alertas ${settings.notifEnabled ? '🔔' : '🔕'}</div><div class="stat-value" style="color:${alerts?'#dc2626':'#16a34a'}">${alerts}</div><div class="stat-hint">Ver / Programar</div></div>
       `;
 
@@ -1594,6 +2162,7 @@
 
         return `
         <div class="vehicle-card" id="card_${escapeHtml(v.id)}">
+          ${v.photo ? `<img class="v-photo" data-vphoto="${escapeHtml(v.id)}" alt="" />` : ''}
           <div class="vehicle-header">
             <div>
               <span class="type-pill ${v.type === 'moto' ? 'moto' : 'coche'}">${v.type === 'moto' ? '🏍️ Moto' : '🚗 Coche'}</span>
@@ -1606,6 +2175,7 @@
             </div>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <div class="plate"><span class="plate-eu"><small>★★★</small>E</span><span class="plate-num">${escapeHtml(v.plate)}</span></div>
+              <button type="button" class="btn btn-outline btn-sm" title="Ficha en PDF" onclick="exportVehiclePdf('${v.id}')">📄</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="openVehicleModal('${v.id}')">✏️</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="deleteVehicle('${v.id}')">🗑</button>
             </div>
@@ -1636,11 +2206,13 @@
             ${(v.maintenances||[]).map(m => `<div class="maint-item"><div class="maint-top"><span>${escapeHtml(m.date)} · ${escapeHtml(m.title)}</span><span>${Number(m.cost||0).toFixed(2)} €</span></div>${m.notes?`<div style="font-size:0.8rem;color:var(--muted);margin-top:2px;">${escapeHtml(m.notes)}</div>`:''}</div>`).join('') || '<div style="font-size:0.82rem;color:var(--muted);">Sin registros.</div>'}
           </div>
           ${fuelHtml(v)}
+          ${renewHtml(v)}
           ${docsHtml(v)}
         </div>
       `;
       }).join('') || '<div class="stat-card" style="text-align:center;padding:24px;">Sin vehículos que mostrar.</div>';
       hydrateDocThumbs();
+      hydratePhotos();
       renderReminderBanner();
     }
 
@@ -1654,6 +2226,9 @@
       document.getElementById('vModel').value = v ? v.model : '';
       document.getElementById('vKm').value = v ? v.km : '';
       document.getElementById('vVin').value = v ? v.vin : '';
+      document.getElementById('vPhoto').value = '';
+      document.getElementById('vPhotoRemove').checked = false;
+      document.getElementById('vPhotoRemoveRow').style.display = v && v.photo ? 'block' : 'none';
       document.getElementById('vInsCompany').value = v ? (v.insCompany || '') : '';
       document.getElementById('vInsPhone').value = v ? (v.insPhone || '') : '';
       document.getElementById('vInsPolicy').value = v ? (v.insPolicy || '') : '';
@@ -1662,7 +2237,7 @@
       document.getElementById('vehicleModal').classList.add('open');
     }
 
-    function saveVehicle(e) {
+    async function saveVehicle(e) {
       e.preventDefault();
       const id = document.getElementById('vId').value;
       const old = id ? vehicles.find(x => x.id === id) : null;
@@ -1683,8 +2258,21 @@
         schedules: old ? (old.schedules || []) : [],
         maintenances: old ? (old.maintenances || []) : [],
         fuelLogs: old ? (old.fuelLogs || []) : [],
-        docs: old ? (old.docs || []) : []
+        docs: old ? (old.docs || []) : [],
+        renewals: old ? (old.renewals || []) : [],
+        photo: old ? (old.photo || null) : null
       };
+      try {
+        if (item.photo && document.getElementById('vPhotoRemove').checked) { await DocStore.remove(item.photo); item.photo = null; }
+        const pf = document.getElementById('vPhoto').files[0];
+        if (pf) {
+          if (item.photo) await DocStore.remove(item.photo);
+          const blob = await compressImage(pf, 1000, 0.8);
+          const pid = 'p_' + Date.now();
+          const stored = await DocStore.save(pid, blob, pf.name);
+          item.photo = { id: pid, mime: blob.type || 'image/jpeg', ...stored };
+        }
+      } catch (err) { console.warn('photo', err); alert('No se pudo guardar la foto del vehículo.'); }
       vehicles = id ? vehicles.map(x => x.id === id ? item : x) : [item, ...vehicles];
       persistVehicles(); closeModal('vehicleModal'); render();
     }
@@ -1692,7 +2280,7 @@
     function deleteVehicle(id) {
       if (!confirm('¿Eliminar este vehículo?')) return;
       const gone = vehicles.find(x => x.id === id);
-      if (gone) (gone.docs || []).forEach(d => DocStore.remove(d));
+      if (gone) { (gone.docs || []).forEach(d => DocStore.remove(d)); if (gone.photo) DocStore.remove(gone.photo); }
       vehicles = vehicles.filter(x => x.id !== id);
       persistVehicles(); render();
     }
@@ -1761,62 +2349,78 @@
 
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-    // mode 'save': guarda el archivo en el dispositivo (Documentos/MiGaraje). mode 'share': menú de compartir.
-    async function exportBackup(mode = 'save') {
-      const json = JSON.stringify({ exportedAt: new Date().toISOString(), settings, vehicles }, null, 2);
-      const fileName = `mi-garaje-backup_${new Date().toISOString().slice(0, 10)}.json`;
+    function b64ToBytes(b64) { const bin = atob(b64); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+
+    // Guarda o comparte cualquier archivo (texto o binario en base64).
+    // mode 'save': selector "Guardar como" (Android) / descarga (web). mode 'share': menú de compartir.
+    async function exportContent({ fileName, mime, text, base64, mode = 'save', onDone }) {
+      lockGrace();
+      const done = () => { if (onDone) onDone(); };
       if (NATIVE) {
         const { Filesystem, Share } = Capacitor.Plugins;
+        const payload = base64 ? { base64 } : { data: text };
         if (mode === 'save') {
           try {
             const SaveFile = Capacitor.Plugins.SaveFile;
             if (!SaveFile) throw new Error('no-plugin');
-            await SaveFile.saveAs({ fileName, data: json, mimeType: 'application/json' });
-            markBackupDone();
-            alert('✅ Copia guardada correctamente.');
-            return;
+            await SaveFile.saveAs({ fileName, mimeType: mime, ...payload });
+            done();
+            alert('✅ Guardado correctamente.');
+            return true;
           } catch (err) {
-            if (String(err && err.message || err).toLowerCase().includes('cancel')) return;
+            if (String(err && err.message || err).toLowerCase().includes('cancel')) return false;
             try { // alternativa: carpeta Documentos
               try { await Filesystem.requestPermissions(); } catch {}
-              await Filesystem.writeFile({ path: `MiGaraje/${fileName}`, data: json, directory: 'DOCUMENTS', encoding: 'utf8', recursive: true });
-              markBackupDone();
-              alert(`✅ Copia guardada en el dispositivo:\nDocumentos/MiGaraje/${fileName}`);
-              return;
+              await Filesystem.writeFile({ path: `MiGaraje/${fileName}`, data: base64 || text, directory: 'DOCUMENTS', ...(base64 ? {} : { encoding: 'utf8' }), recursive: true });
+              done();
+              alert(`✅ Guardado en el dispositivo:\nDocumentos/MiGaraje/${fileName}`);
+              return true;
             } catch {}
-            if (confirm('No se pudo guardar directamente en el dispositivo.\n¿Quieres usar el menú de compartir para guardarla?')) return exportBackup('share');
-            return;
+            if (confirm('No se pudo guardar directamente en el dispositivo.\n¿Quieres usar el menú de compartir para guardarlo?')) return exportContent({ fileName, mime, text, base64, mode: 'share', onDone });
+            return false;
           }
         }
         try {
-          const res = await Filesystem.writeFile({ path: fileName, data: json, directory: 'CACHE', encoding: 'utf8' });
-          await Share.share({ title: 'Copia de Mi Garaje', url: res.uri, dialogTitle: 'Guardar o enviar copia' });
-          markBackupDone();
+          const res = await Filesystem.writeFile({ path: fileName, data: base64 || text, directory: 'CACHE', ...(base64 ? {} : { encoding: 'utf8' }) });
+          await Share.share({ title: fileName, url: res.uri, dialogTitle: 'Guardar o enviar' });
+          done();
+          return true;
         } catch (err) {
-          if (!String(err && err.message || err).toLowerCase().includes('cancel')) alert('No se pudo exportar la copia.');
+          if (!String(err && err.message || err).toLowerCase().includes('cancel')) alert('No se pudo exportar el archivo.');
+          return false;
         }
-        return;
       }
-      const blob = new Blob([json], { type: 'application/json' });
+      const blob = base64 ? new Blob([b64ToBytes(base64)], { type: mime }) : new Blob([text], { type: mime });
       if (mode === 'save' && window.showSaveFilePicker) {
         try {
-          const fh = await showSaveFilePicker({ suggestedName: fileName, types: [{ description: 'Copia de Mi Garaje', accept: { 'application/json': ['.json'] } }] });
+          const ext = '.' + fileName.split('.').pop();
+          const fh = await showSaveFilePicker({ suggestedName: fileName, types: [{ description: fileName, accept: { [mime]: [ext] } }] });
           const w = await fh.createWritable(); await w.write(blob); await w.close();
-          markBackupDone();
-          return;
-        } catch (err) { if (err && err.name === 'AbortError') return; }
+          done();
+          return true;
+        } catch (err) { if (err && err.name === 'AbortError') return false; }
       }
       if (mode === 'share' && navigator.canShare) {
         try {
-          const f = new File([blob], fileName, { type: 'application/json' });
-          if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Copia de Mi Garaje' }); markBackupDone(); return; }
+          const f = new File([blob], fileName, { type: mime });
+          if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: fileName }); done(); return true; }
         } catch {}
       }
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = fileName;
       a.click();
-      markBackupDone();
+      done();
+      return true;
+    }
+
+    function exportBackup(mode = 'save') {
+      return exportContent({
+        fileName: `mi-garaje-backup_${new Date().toISOString().slice(0, 10)}.json`,
+        mime: 'application/json',
+        text: JSON.stringify({ exportedAt: new Date().toISOString(), settings, vehicles }, null, 2),
+        mode, onDone: markBackupDone
+      });
     }
 
     function importBackup(e) {
@@ -1860,6 +2464,9 @@
     });
 
     render();
+    applyTheme();
+    fillTitleSuggestions();
+    initLock();
     refreshNotifPerm().then(() => {
       if (NATIVE) {
         syncNativeSchedule();
