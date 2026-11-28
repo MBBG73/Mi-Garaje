@@ -1,8 +1,9 @@
-const CACHE_NAME = 'mi-garaje-v13';
+const CACHE_NAME = 'mi-garaje-v14';
 const ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
+  '/vendor/pdf-lib.min.js',
   '/icon-192.png',
   '/icon-512.png',
   '/icon-maskable-192.png',
