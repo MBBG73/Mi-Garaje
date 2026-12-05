@@ -1506,9 +1506,15 @@
     const DocStore = {
       async save(id, blob, fileName) {
         if (NATIVE) {
-          const path = `docs/${id}_${String(fileName).replace(/[^\w.\-]+/g, '_')}`;
-          await Capacitor.Plugins.Filesystem.writeFile({ path, data: await blobToBase64(blob), directory: 'DATA', recursive: true });
-          return { store: 'fs', path };
+          const path = `docs/${id}_${String(fileName).replace(/[^\w.\-]+/g, '_').slice(-60)}`;
+          try {
+            await Capacitor.Plugins.Filesystem.writeFile({ path, data: await blobToBase64(blob), directory: 'DATA', recursive: true });
+            return { store: 'fs', path };
+          } catch (err) {
+            console.warn('fs write failed, using IndexedDB', err); // alternativa: almacenamiento interno del navegador
+            await idbOp('readwrite', st => st.put(blob, id));
+            return { store: 'idb', path: id };
+          }
         }
         await idbOp('readwrite', st => st.put(blob, id));
         return { store: 'idb', path: id };
@@ -1607,14 +1613,14 @@
       try {
         let blob = file, mime = file.type || 'application/octet-stream';
         if (mime.startsWith('image/')) { blob = await compressImage(file); mime = blob.type || mime; }
-        const id = 'd_' + Date.now();
+        const id = 'd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
         const stored = await DocStore.save(id, blob, file.name);
         const doc = { id, name: document.getElementById('dName').value.trim() || file.name, category: document.getElementById('dCategory').value, mime, size: blob.size, addedAt: todayStr(), ...stored };
         vehicles = vehicles.map(v => v.id !== vId ? v : { ...v, docs: [doc, ...(v.docs || [])] });
         persistVehicles(); closeModal('docModal'); render();
       } catch (err) {
         console.warn('saveDoc', err);
-        alert('No se pudo guardar el documento.');
+        alert('No se pudo guardar el documento: ' + (err && (err.message || err.errorMessage) || err));
       } finally { btn.disabled = false; btn.textContent = 'Guardar'; }
     }
     async function viewDoc(vId, dId) {
@@ -1628,15 +1634,20 @@
           img.src = await DocStore.url(d);
           document.getElementById('docViewTitle').textContent = d.name;
           document.getElementById('docViewModal').classList.add('open');
-        } else if (NATIVE) {
-          const { uri } = await Capacitor.Plugins.Filesystem.getUri({ path: d.path, directory: 'DATA' });
+        } else if (NATIVE && d.store === 'fs') {
+          const FS = Capacitor.Plugins.Filesystem;
+          // Copia a la caché (zona compartible, igual que la copia de seguridad) y se comparte desde ahí
+          const data = (await FS.readFile({ path: d.path, directory: 'DATA' })).data;
+          const ext = (String(d.path).match(/\.([A-Za-z0-9]{1,5})$/) || [, 'pdf'])[1];
+          const safe = String(d.name).replace(/[^\w.\- ]+/g, '_').replace(/\.[A-Za-z0-9]{1,5}$/, '').slice(0, 50) || 'documento';
+          const res = await FS.writeFile({ path: `${safe}.${ext}`, data, directory: 'CACHE' });
           lockGrace();
-          await Capacitor.Plugins.Share.share({ title: d.name, url: uri, dialogTitle: 'Abrir documento con…' });
+          await Capacitor.Plugins.Share.share({ title: d.name, url: res.uri, dialogTitle: 'Abrir documento con…' });
         } else {
           window.open(await DocStore.url(d), '_blank');
         }
       } catch (err) {
-        if (!String(err && err.message || err).toLowerCase().includes('cancel')) alert('El archivo no está disponible en este dispositivo (por ejemplo, si importaste una copia de otro móvil).');
+        if (!String(err && err.message || err).toLowerCase().includes('cancel')) alert('No se pudo abrir el documento: ' + (err && (err.message || err.errorMessage) || err) + '\n(Si importaste una copia de otro móvil, los archivos no se transfieren.)');
       }
     }
     async function deleteDoc(vId, dId) {
